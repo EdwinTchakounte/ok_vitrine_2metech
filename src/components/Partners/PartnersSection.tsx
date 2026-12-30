@@ -145,7 +145,7 @@ const PartnersSection: React.FC = () => {
         </p>
         <div className="mt-7">
           <ButtonLink
-            to="/contact"
+            to="/contact?type=partner"
             variant="primary"
             size="md"
             iconRight={<ArrowRight className="h-4 w-4" />}

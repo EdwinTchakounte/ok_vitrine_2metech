@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { motion } from 'framer-motion';
 import {
@@ -20,7 +20,8 @@ import {
   ArrowRight,
 } from 'lucide-react';
 import { InstallerApplication } from '../types';
-import { supabase } from '../supabaseClient';
+import { LeadError, type LeadCreated, leadErrorKey, submitLead, uploadLeadFile } from '../lib/leads';
+import Honeypot from '../components/ui/Honeypot';
 import PageHero from '../components/ui/PageHero';
 import { Section, SectionHeader } from '../components/ui/Section';
 import PageTransition from '../components/ui/PageTransition';
@@ -58,6 +59,8 @@ const Installers: React.FC = () => {
   });
 
   const [files, setFiles] = useState<{ cni?: File; cv?: File; document?: File }>({});
+  const [website, setWebsite] = useState('');
+  const created = useRef<LeadCreated | null>(null);
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
   const [toast, setToast] = useState<{
@@ -76,23 +79,6 @@ const Installers: React.FC = () => {
   const showError = (msg: string) =>
     setToast({ open: true, variant: 'error', title: msg });
 
-  const uploadFile = async (
-    file: File | undefined,
-    fileType: 'cni' | 'cv' | 'document',
-    applicantId: string,
-  ): Promise<string | null> => {
-    if (!file) return null;
-    const fileExtension = file.name.split('.').pop();
-    const fileName = `${applicantId}_${fileType}_${Date.now()}.${fileExtension}`;
-    const filePath = `installers/${fileName}`;
-    const { error } = await supabase.storage
-      .from('installer-documents')
-      .upload(filePath, file, { cacheControl: '3600', upsert: false });
-    if (error) throw error;
-    const { data } = supabase.storage.from('installer-documents').getPublicUrl(filePath);
-    return data.publicUrl;
-  };
-
   const handleInputChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>,
   ) => {
@@ -106,7 +92,7 @@ const Installers: React.FC = () => {
   ) => {
     const file = e.target.files?.[0];
     if (!file) return;
-    if (file.size > 5 * 1024 * 1024) {
+    if (file.type === 'application/pdf' && file.size > 1_900_000) {
       showError(t('installers.errors.fileSize'));
       return;
     }
@@ -114,8 +100,6 @@ const Installers: React.FC = () => {
       'application/pdf',
       'image/jpeg',
       'image/png',
-      'application/msword',
-      'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
     ];
     if (!allowed.includes(file.type)) {
       showError(t('installers.errors.fileType'));
@@ -160,43 +144,29 @@ const Installers: React.FC = () => {
 
     setLoading(true);
     try {
-      const applicantId = `installer_${Date.now()}_${Math.random()
-        .toString(36)
-        .substr(2, 9)}`;
-
-      const cniUrl = await uploadFile(files.cni, 'cni', applicantId);
-      const cvUrl = files.cv ? await uploadFile(files.cv, 'cv', applicantId) : null;
-      const documentUrl = files.document
-        ? await uploadFile(files.document, 'document', applicantId)
-        : null;
-
-      if (!cniUrl) throw new Error(t('installers.errors.upload'));
-
-      const application = {
-        id: applicantId,
-        name: formData.name,
-        email: formData.email,
-        phone: formData.phone,
-        profession: formData.profession,
-        type: formData.type,
-        company: formData.company || null,
-        zone: formData.zone,
-        experience: formData.experience,
-        motivation: formData.motivation,
-        cni_url: cniUrl,
-        cv_url: cvUrl,
-        document_url: documentUrl || null,
-        status: 'pending',
-        created_at: new Date().toISOString(),
-        updated_at: new Date().toISOString(),
-      };
-
-      const { error } = await supabase
-        .from('enmkit_installateur')
-        .insert([application])
-        .select()
-        .single();
-      if (error) throw new Error(error.message);
+      // Dossier déjà créé mais pièce refusée : on ne renvoie que les pièces.
+      const lead =
+        created.current ??
+        (await submitLead({
+          kind: 'installer',
+          name: formData.name,
+          email: formData.email,
+          phone: formData.phone,
+          city: formData.zone,
+          organisation: formData.type === 'company' ? formData.company : undefined,
+          profession: formData.profession,
+          experience: formData.experience,
+          message: formData.motivation,
+          website,
+        }));
+      created.current = lead;
+      if (lead.id !== null) {
+        for (const slot of ['cni', 'cv', 'document'] as const) {
+          const file = files[slot];
+          if (file) await uploadLeadFile(lead, slot, file);
+        }
+      }
+      created.current = null;
 
       setSubmitted(true);
       setFormData({
@@ -213,7 +183,8 @@ const Installers: React.FC = () => {
       });
       setFiles({});
     } catch (err: unknown) {
-      showError((err instanceof Error && err.message) || t('installers.errors.generic'));
+      if (err instanceof LeadError && err.code === 'expired') created.current = null;
+      showError(t(leadErrorKey(err)));
     } finally {
       setLoading(false);
     }
@@ -312,8 +283,9 @@ const Installers: React.FC = () => {
         >
           <form
             onSubmit={handleSubmit}
-            className="space-y-10 rounded-xl border border-line bg-surface p-6 shadow-soft lg:p-9"
+            className="relative space-y-10 rounded-xl border border-line bg-surface p-6 shadow-soft lg:p-9"
           >
+            <Honeypot value={website} onChange={setWebsite} />
             {/* Personal info */}
             <div>
               <h3 className="mb-5 flex items-center gap-2.5 text-[15px] font-bold text-fg">
@@ -471,7 +443,7 @@ const Installers: React.FC = () => {
                   id="cv-upload"
                   label={t('installers.fields.cv')}
                   icon={<FileText className="h-6 w-6" />}
-                  accept=".pdf,.doc,.docx,.jpg,.jpeg,.png"
+                  accept=".pdf,.jpg,.jpeg,.png"
                   file={files.cv}
                   disabled={loading}
                   onChange={(e) => handleFileChange(e, 'cv')}
@@ -480,7 +452,7 @@ const Installers: React.FC = () => {
                   id="document-upload"
                   label={t('installers.fields.document')}
                   icon={<FileText className="h-6 w-6" />}
-                  accept=".pdf,.doc,.docx,.jpg,.jpeg,.png"
+                  accept=".pdf,.jpg,.jpeg,.png"
                   file={files.document}
                   disabled={loading}
                   onChange={(e) => handleFileChange(e, 'document')}
@@ -655,7 +627,7 @@ const FileDrop: React.FC<FileDropProps> = ({
         {file ? <CheckCircle2 className="h-5 w-5" /> : icon}
       </span>
       <p className="max-w-full truncate text-[13px] font-medium text-fg">
-        {file ? file.name : 'PDF, JPG, PNG · 5MB'}
+        {file ? file.name : 'PDF, JPG, PNG'}
       </p>
       <input
         id={id}

@@ -14,6 +14,7 @@ import {
   ArrowUpRight,
   LogIn,
 } from 'lucide-react';
+import { leadErrorKey, submitLead } from '../../lib/leads';
 import { APK_VIEW_URL, BANC_APK_URL, HAS_PLATFORM_ACCESS, PLATFORM_LINKS } from '../../lib/links';
 
 const SOCIALS = [
@@ -43,11 +44,21 @@ const Footer: React.FC = () => {
     { label: t('nav.contact'), path: '/contact' },
   ];
 
-  const handleNewsletter = (e: React.FormEvent) => {
+  const [newsletter, setNewsletter] = useState<{ sending: boolean; message: string }>({
+    sending: false,
+    message: '',
+  });
+
+  const handleNewsletter = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!email) return;
-    // No backend wired for the newsletter yet; the field simply resets.
-    setEmail('');
+    setNewsletter({ sending: true, message: '' });
+    try {
+      await submitLead({ kind: 'newsletter', email });
+      setEmail('');
+      setNewsletter({ sending: false, message: t('footer.newsletterDone') });
+    } catch (error) {
+      setNewsletter({ sending: false, message: t(leadErrorKey(error)) });
+    }
   };
 
   return (
@@ -199,10 +210,13 @@ const Footer: React.FC = () => {
                 placeholder={t('footer.newsletterPlaceholder')}
                 className="w-full rounded-md border border-white/15 bg-white/[0.06] px-3.5 py-2.5 text-sm text-white placeholder:text-white/40 focus:border-brand-green-400 focus:outline-none focus:ring-2 focus:ring-brand-green-400/25"
               />
-              <button type="submit" className="btn-primary btn-md w-full">
+              <button type="submit" disabled={newsletter.sending} className="btn-primary btn-md w-full">
                 <Send className="h-3.5 w-3.5" />
                 <span>{t('footer.newsletterSubmit')}</span>
               </button>
+              <p role="status" className="text-[12.5px] text-white/75">
+                {newsletter.message}
+              </p>
             </form>
             <p className="mt-4 text-[12px] text-white/45">{t('footer.madeIn')}</p>
           </div>

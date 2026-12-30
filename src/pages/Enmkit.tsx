@@ -26,6 +26,7 @@ import PageHero from '../components/ui/PageHero';
 import { Section, SectionHeader } from '../components/ui/Section';
 import { ButtonLink } from '../components/ui/Button';
 import PageTransition from '../components/ui/PageTransition';
+import PricingSection from '../components/PricingSection';
 import ApkDownload from '../components/App/ApkDownload';
 import { WHATSAPP_URL, shotSrc } from '../lib/links';
 
@@ -84,7 +85,7 @@ const Enmkit: React.FC = () => {
         }
       >
         <ButtonLink
-          to="/contact"
+          to="/contact?type=order"
           variant="primary"
           size="lg"
           iconRight={<ArrowRight className="h-4 w-4" />}
@@ -127,6 +128,8 @@ const Enmkit: React.FC = () => {
           {t('enmkit.poweredBy')}
         </p>
       </Section>
+
+      <PricingSection />
 
       {/* Features */}
       <Section className="bg-surface-sunken">
