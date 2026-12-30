@@ -85,7 +85,7 @@ const Enmkit: React.FC = () => {
         }
       >
         <ButtonLink
-          to="/contact?type=order"
+          to="/contact"
           variant="primary"
           size="lg"
           iconRight={<ArrowRight className="h-4 w-4" />}

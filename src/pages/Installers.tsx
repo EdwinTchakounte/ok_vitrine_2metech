@@ -92,7 +92,7 @@ const Installers: React.FC = () => {
   ) => {
     const file = e.target.files?.[0];
     if (!file) return;
-    if (file.type === 'application/pdf' && file.size > 1_900_000) {
+    if (file.size > 5 * 1024 * 1024) {
       showError(t('installers.errors.fileSize'));
       return;
     }
@@ -100,6 +100,8 @@ const Installers: React.FC = () => {
       'application/pdf',
       'image/jpeg',
       'image/png',
+      'application/msword',
+      'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
     ];
     if (!allowed.includes(file.type)) {
       showError(t('installers.errors.fileType'));
@@ -443,7 +445,7 @@ const Installers: React.FC = () => {
                   id="cv-upload"
                   label={t('installers.fields.cv')}
                   icon={<FileText className="h-6 w-6" />}
-                  accept=".pdf,.jpg,.jpeg,.png"
+                  accept=".pdf,.doc,.docx,.jpg,.jpeg,.png"
                   file={files.cv}
                   disabled={loading}
                   onChange={(e) => handleFileChange(e, 'cv')}
@@ -452,7 +454,7 @@ const Installers: React.FC = () => {
                   id="document-upload"
                   label={t('installers.fields.document')}
                   icon={<FileText className="h-6 w-6" />}
-                  accept=".pdf,.jpg,.jpeg,.png"
+                  accept=".pdf,.doc,.docx,.jpg,.jpeg,.png"
                   file={files.document}
                   disabled={loading}
                   onChange={(e) => handleFileChange(e, 'document')}
@@ -627,7 +629,7 @@ const FileDrop: React.FC<FileDropProps> = ({
         {file ? <CheckCircle2 className="h-5 w-5" /> : icon}
       </span>
       <p className="max-w-full truncate text-[13px] font-medium text-fg">
-        {file ? file.name : 'PDF, JPG, PNG'}
+        {file ? file.name : 'PDF, JPG, PNG · 5MB'}
       </p>
       <input
         id={id}

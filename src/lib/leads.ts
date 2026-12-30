@@ -44,8 +44,6 @@ export class LeadError extends Error {
 }
 
 const ENDPOINT = `${PLATFORM_LINKS.api}/api/v1/public/leads`;
-/** Limite de l'API par fichier. */
-const MAX_FILE = 1_900_000;
 const SOURCE_KEY = '2metech-source';
 
 /** Mémorise la campagne d'arrivée (utm_source / utm_campaign) pour la session. */
@@ -92,38 +90,14 @@ export async function submitLead(payload: LeadPayload): Promise<LeadCreated> {
   return res.json();
 }
 
-/** Réduit une photo trop lourde (téléphone) avant l'envoi ; un PDF reste tel quel. */
-async function shrink(file: File): Promise<Blob> {
-  if (file.size <= MAX_FILE) return file;
-  if (!file.type.startsWith('image/')) throw new LeadError('fileSize');
-  const bitmap = await createImageBitmap(file).catch(() => {
-    throw new LeadError('fileType');
-  });
-  try {
-    for (const side of [2000, 1500, 1000]) {
-      const scale = Math.min(1, side / Math.max(bitmap.width, bitmap.height));
-      const canvas = document.createElement('canvas');
-      canvas.width = Math.round(bitmap.width * scale);
-      canvas.height = Math.round(bitmap.height * scale);
-      canvas.getContext('2d')?.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
-      const blob = await new Promise<Blob | null>((done) => canvas.toBlob(done, 'image/jpeg', 0.82));
-      if (blob && blob.size <= MAX_FILE) return blob;
-    }
-  } finally {
-    bitmap.close();
-  }
-  throw new LeadError('fileSize');
-}
-
 export async function uploadLeadFile(lead: LeadCreated, slot: FileSlot, file: File): Promise<void> {
-  const body = await shrink(file);
   await call(`${ENDPOINT}/${lead.id}/files/${slot}`, {
     method: 'PUT',
     headers: {
-      'Content-Type': body.type || 'application/octet-stream',
+      'Content-Type': file.type || 'application/octet-stream',
       'X-Upload-Token': lead.upload_token ?? '',
     },
-    body,
+    body: file,
   });
 }
 
