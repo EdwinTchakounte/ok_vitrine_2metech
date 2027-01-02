@@ -2733,7 +2733,9 @@ i18n
     fallbackLng: 'fr',
     supportedLngs: ['fr', 'en'],
     detection: {
-      order: ['localStorage', 'navigator', 'htmlTag'],
+      // Français par défaut, sinon Google (navigateur réglé en anglais) lit tout le site en anglais.
+      order: ['querystring', 'localStorage'],
+      lookupQuerystring: 'lng',
       caches: ['localStorage'],
       lookupLocalStorage: 'i18nextLng',
     },

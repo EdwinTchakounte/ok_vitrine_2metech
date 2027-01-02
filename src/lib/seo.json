@@ -1,0 +1,55 @@
+{
+  "site": "https://www.2metechsarl.org",
+  "image": "/images/partage-enmkit.jpg",
+  "pages": {
+    "/": {
+      "title": "EnMKit : coupez vos appareils à distance par SMS | 2MeTech Cameroun",
+      "description": "EnMKit, le kit camerounais qui commande vos lignes électriques et suit votre consommation depuis le téléphone, par SMS, sans Internet. 4 lignes 150 000 FCFA, 7 lignes 190 000 FCFA."
+    },
+    "/enmkit": {
+      "title": "Kit EnMKit 4 et 7 lignes : prix et fonctions | 2MeTech",
+      "description": "Allumez, éteignez et suivez climatiseur, éclairage ou congélateur depuis votre téléphone, par SMS. Kit EnMKit 4 lignes à 150 000 FCFA et 7 lignes à 190 000 FCFA au Cameroun."
+    },
+    "/app": {
+      "title": "Application EnMKit pour Android : télécharger | 2MeTech",
+      "description": "Téléchargez l'application EnMKit pour Android : commande des lignes électriques, suivi de la consommation et historique, par SMS et sans connexion Internet."
+    },
+    "/distributeurs": {
+      "title": "Devenir distributeur EnMKit au Cameroun | 2MeTech",
+      "description": "Boutique, quincaillerie, électricien ou commercial : vendez le kit EnMKit dans votre ville. Découvrez les missions et envoyez votre candidature en ligne."
+    },
+    "/installers": {
+      "title": "Devenir installateur EnMKit : électriciens | 2MeTech",
+      "description": "Vous êtes électricien au Cameroun ? Rejoignez le réseau des installateurs EnMKit : découvrez les missions et envoyez votre candidature en ligne."
+    },
+    "/learning-lab": {
+      "title": "Smart Home Learning Lab : le banc EnMKit pour les écoles | 2MeTech",
+      "description": "Le banc EnMKit pour former à l'électricité, à la domotique et à la maîtrise de l'énergie : travaux pratiques guidés pour écoles et centres de formation."
+    },
+    "/plateforme": {
+      "title": "Plateforme EnMKit : suivi de la consommation électrique | 2MeTech",
+      "description": "Suivez la consommation électrique de vos sites sur la plateforme EnMKit : relevés, analyses et exports, à partir des données envoyées par le kit."
+    },
+    "/about": {
+      "title": "2MeTech SARL, domotique à Bafoussam, Cameroun",
+      "description": "2MeTech conçoit EnMKit à Bafoussam, au Cameroun. Découvrez l'équipe, son histoire et sa mission : aider chacun à maîtriser son électricité."
+    },
+    "/awards": {
+      "title": "Prix et distinctions de 2MeTech et d'EnMKit",
+      "description": "Les prix et distinctions reçus par 2MeTech pour EnMKit, le kit camerounais de commande et de suivi de l'électricité à distance."
+    },
+    "/partners": {
+      "title": "Partenaires de 2MeTech et d'EnMKit au Cameroun",
+      "description": "Les entreprises et organisations qui accompagnent 2MeTech dans le développement, la vente et l'installation d'EnMKit au Cameroun."
+    },
+    "/contact": {
+      "title": "Contact et devis EnMKit | 2MeTech, Bafoussam",
+      "description": "Une question, une commande ou un devis pour EnMKit ? Écrivez à 2MeTech, appelez le +237 696 37 22 45 ou contactez-nous sur WhatsApp."
+    },
+    "/installation-video": {
+      "title": "Installation du kit EnMKit en vidéo | 2MeTech",
+      "description": "Regardez en vidéo comment se pose le kit EnMKit sur un tableau électrique, étape par étape, par un électricien."
+    }
+  },
+  "aliases": { "/distributors": "/distributeurs", "/platform": "/plateforme", "/gallery": "/" }
+}

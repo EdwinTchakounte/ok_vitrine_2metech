@@ -10,6 +10,7 @@ import Footer from './components/Layout/Footer';
 import WhatsAppFloat from './components/Layout/WhatsAppFloat';
 import ScrollProgress from './components/ui/ScrollProgress';
 import ScrollToTop from './components/ui/ScrollToTop';
+import Seo from './components/ui/Seo';
 
 import Home from './pages/Home';
 const About = lazy(() => import('./pages/About'));
@@ -76,6 +77,7 @@ const App: React.FC = () => {
       ) : (
         <Router>
           <ScrollToTop />
+          <Seo />
           <ScrollProgress />
           <a
             href="#main"
