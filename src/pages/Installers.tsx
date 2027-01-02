@@ -22,6 +22,7 @@ import {
 import { InstallerApplication } from '../types';
 import { LeadError, type LeadCreated, leadErrorKey, submitLead, uploadLeadFile } from '../lib/leads';
 import Honeypot from '../components/ui/Honeypot';
+import Missions from '../components/ui/Missions';
 import PageHero from '../components/ui/PageHero';
 import { Section, SectionHeader } from '../components/ui/Section';
 import PageTransition from '../components/ui/PageTransition';
@@ -266,6 +267,8 @@ const Installers: React.FC = () => {
           ))}
         </div>
       </Section>
+
+      <Missions ns="installers" className="border-t border-line bg-canvas" />
 
       {/* Form */}
       <Section className="bg-surface-sunken">

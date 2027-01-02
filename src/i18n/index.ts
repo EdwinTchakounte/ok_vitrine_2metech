@@ -632,27 +632,13 @@ const fr = {
       cta: 'Postuler maintenant',
       whatsapp: 'Nous écrire sur WhatsApp',
       imageAlt: 'Les kits EnMKit présentés sur une table',
-      benefitsTitle: 'Pourquoi vendre EnMKit ?',
-      benefitsSubtitle: 'Un produit facile à montrer, et une équipe qui vous suit.',
-      benefits: {
-        demo: {
-          title: 'Il se montre en direct',
-          description: 'Un appui sur le téléphone et la lumière s’éteint : votre client comprend tout de suite.',
-        },
-        price: {
-          title: 'Deux prix clairs',
-          description: '{{four}} pour le kit 4 lignes, {{seven}} pour le kit 7 lignes. Livraison et installation sur devis.',
-        },
-        support: {
-          title: 'Une équipe derrière vous',
-          description: 'Nous répondons à vos questions, et nos installateurs s’occupent de la pose.',
-        },
-      },
-      stepsTitle: 'Comment ça se passe ?',
-      steps: {
-        form: { title: 'Vous remplissez le formulaire', text: 'Deux minutes suffisent, sans aucun document.' },
-        call: { title: 'Nous vous appelons', text: 'Nous parlons de votre ville, de vos clients et des conditions de vente.' },
-        start: { title: 'Vous commencez à vendre', text: 'Une fois d’accord, nous préparons ensemble vos premiers kits.' },
+      missionsTitle: 'Vos missions',
+      missionsSubtitle: 'Le reste se voit ensemble, dans le cadre de notre partenariat.',
+      missions: {
+        one: { title: 'Faire connaître EnMKit', text: 'Présentez le kit dans votre ville et montrez-le en action.' },
+        two: { title: 'Conseiller le bon kit', text: 'Aidez chaque client à choisir entre 4 et 7 lignes.' },
+        three: { title: 'Vendre', text: 'Vendez le kit en boutique ou sur commande, avec l’appui de notre équipe.' },
+        four: { title: 'Garder le lien', text: 'Restez proche de vos clients et faites-nous remonter leurs questions.' },
       },
       formTitle: 'Votre candidature',
       formSubtitle: 'Vous n’avez pas besoin d’avoir une entreprise pour postuler.',
@@ -683,7 +669,7 @@ const fr = {
       volumes: { low: '1 à 5 kits', mid: '6 à 20 kits', high: 'Plus de 20 kits', unknown: 'Je ne sais pas encore' },
       submit: 'Envoyer ma candidature',
       successTitle: 'Candidature envoyée !',
-      successText: 'Merci. Notre équipe vous appelle pour parler de votre ville et des conditions.',
+      successText: 'Merci. Notre équipe vous appelle pour en parler avec vous.',
     },
     installers: {
       eyebrow: 'Réseau certifié',
@@ -707,6 +693,14 @@ const fr = {
           description:
             'Bénéficiez d’un support technique continu et d’outils professionnels.',
         },
+      },
+      missionsTitle: 'Vos missions',
+      missionsSubtitle: 'Le reste se voit ensemble, dans le cadre de notre partenariat.',
+      missions: {
+        one: { title: 'Proposer et préparer', text: 'Parlez d’EnMKit à vos clients, puis vérifiez leur tableau électrique.' },
+        two: { title: 'Poser EnMKit', text: 'Branchez le kit près du tableau, dans les règles du métier.' },
+        three: { title: 'Mettre en service', text: 'Réglez l’application avec le client et testez chaque ligne.' },
+        four: { title: 'Accompagner', text: 'Expliquez l’utilisation et restez disponible en cas de besoin.' },
       },
       formTitle: 'Formulaire de candidature',
       formSubtitle: 'Remplissez ce formulaire pour rejoindre notre réseau.',
@@ -1998,27 +1992,13 @@ const en: typeof fr = {
       cta: 'Apply now',
       whatsapp: 'Message us on WhatsApp',
       imageAlt: 'EnMKit kits displayed on a table',
-      benefitsTitle: 'Why sell EnMKit?',
-      benefitsSubtitle: 'A product that is easy to show, and a team that backs you up.',
-      benefits: {
-        demo: {
-          title: 'It sells itself live',
-          description: 'One tap on the phone and the light goes off: your customer gets it right away.',
-        },
-        price: {
-          title: 'Two clear prices',
-          description: '{{four}} for the 4-line kit, {{seven}} for the 7-line kit. Delivery and installation quoted separately.',
-        },
-        support: {
-          title: 'A team behind you',
-          description: 'We answer your questions, and our installers take care of the fitting.',
-        },
-      },
-      stepsTitle: 'How does it work?',
-      steps: {
-        form: { title: 'You fill in the form', text: 'It takes two minutes, with no documents to upload.' },
-        call: { title: 'We call you', text: 'We talk about your city, your customers and the sales terms.' },
-        start: { title: 'You start selling', text: 'Once we agree, we prepare your first kits together.' },
+      missionsTitle: 'Your missions',
+      missionsSubtitle: 'We settle the rest together, as part of our partnership.',
+      missions: {
+        one: { title: 'Promote EnMKit', text: 'Present the kit in your city and show it working.' },
+        two: { title: 'Recommend the right kit', text: 'Help each customer choose between 4 and 7 lines.' },
+        three: { title: 'Sell', text: 'Sell the kit in your shop or to order, with our team behind you.' },
+        four: { title: 'Stay in touch', text: 'Keep close to your customers and share their questions with us.' },
       },
       formTitle: 'Your application',
       formSubtitle: 'You do not need to own a company to apply.',
@@ -2049,7 +2029,7 @@ const en: typeof fr = {
       volumes: { low: '1 to 5 kits', mid: '6 to 20 kits', high: 'More than 20 kits', unknown: 'I do not know yet' },
       submit: 'Send my application',
       successTitle: 'Application sent!',
-      successText: 'Thank you. Our team will call you to talk about your city and the terms.',
+      successText: 'Thank you. Our team will call you to talk it over.',
     },
     installers: {
       eyebrow: 'Certified network',
@@ -2071,6 +2051,14 @@ const en: typeof fr = {
           title: 'Tech support',
           description: 'Continuous technical support and pro-grade tools.',
         },
+      },
+      missionsTitle: 'Your missions',
+      missionsSubtitle: 'We settle the rest together, as part of our partnership.',
+      missions: {
+        one: { title: 'Propose and prepare', text: 'Tell your customers about EnMKit, then check their electrical panel.' },
+        two: { title: 'Install EnMKit', text: 'Wire the kit next to the panel, to professional standards.' },
+        three: { title: 'Commission it', text: 'Set up the app with the customer and test every line.' },
+        four: { title: 'Support', text: 'Explain how it works and stay available when needed.' },
       },
       formTitle: 'Application form',
       formSubtitle: 'Fill out this form to join our installer network.',

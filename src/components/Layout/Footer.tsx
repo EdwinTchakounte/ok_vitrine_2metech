@@ -6,9 +6,7 @@ import {
   Phone,
   Mail,
   Facebook,
-  Twitter,
   Linkedin,
-  Instagram,
   Send,
   Download,
   ArrowUpRight,
@@ -18,10 +16,12 @@ import { leadErrorKey, submitLead } from '../../lib/leads';
 import { APK_VIEW_URL, BANC_APK_URL, HAS_PLATFORM_ACCESS, PLATFORM_LINKS } from '../../lib/links';
 
 const SOCIALS = [
-  { icon: Facebook, href: '#', label: 'Facebook' },
-  { icon: Twitter, href: '#', label: 'Twitter' },
-  { icon: Linkedin, href: '#', label: 'LinkedIn' },
-  { icon: Instagram, href: '#', label: 'Instagram' },
+  {
+    icon: Facebook,
+    href: 'https://www.facebook.com/people/2ME-TECH-SARL/61563510797839/',
+    label: 'Facebook',
+  },
+  { icon: Linkedin, href: 'https://www.linkedin.com/company/2me-tech-sarl', label: 'LinkedIn' },
 ];
 
 const Footer: React.FC = () => {
@@ -113,6 +113,8 @@ const Footer: React.FC = () => {
                 <a
                   key={s.label}
                   href={s.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   aria-label={s.label}
                   className="inline-flex h-9 w-9 items-center justify-center rounded-md border border-white/10 bg-white/[0.04] text-white/70 transition-colors hover:border-white/25 hover:bg-white/10 hover:text-white"
                 >

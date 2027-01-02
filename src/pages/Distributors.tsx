@@ -1,8 +1,9 @@
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { motion } from 'framer-motion';
-import { ArrowDown, BadgeCheck, CheckCircle2, Loader2, MessageCircle, Send, Smartphone, Tag } from 'lucide-react';
+import { ArrowDown, CheckCircle2, Loader2, MessageCircle, Send } from 'lucide-react';
 import Honeypot from '../components/ui/Honeypot';
+import Missions from '../components/ui/Missions';
 import PageHero from '../components/ui/PageHero';
 import { Section, SectionHeader } from '../components/ui/Section';
 import PageTransition from '../components/ui/PageTransition';
@@ -10,16 +11,9 @@ import Toast from '../components/ui/Toast';
 import { cn } from '../lib/cn';
 import { leadErrorKey, submitLead } from '../lib/leads';
 import { WHATSAPP_URL } from '../lib/links';
-import { KITS, formatFcfa } from '../lib/pricing';
 
 const ACTIVITIES = ['electrical', 'hardware', 'electronics', 'sales', 'other'] as const;
 const VOLUMES = ['low', 'mid', 'high', 'unknown'] as const;
-const BENEFITS = [
-  { key: 'demo', icon: Smartphone },
-  { key: 'price', icon: Tag },
-  { key: 'support', icon: BadgeCheck },
-] as const;
-const STEPS = ['form', 'call', 'start'] as const;
 
 const EMPTY = {
   name: '',
@@ -78,11 +72,6 @@ const Distributors: React.FC = () => {
     }
   };
 
-  const prices = {
-    four: formatFcfa(KITS[0].price, i18n.language),
-    seven: formatFcfa(KITS[1].price, i18n.language),
-  };
-
   return (
     <PageTransition>
       <PageHero
@@ -114,46 +103,7 @@ const Distributors: React.FC = () => {
         </a>
       </PageHero>
 
-      <Section className="bg-canvas">
-        <SectionHeader
-          title={t('distributors.benefitsTitle')}
-          subtitle={t('distributors.benefitsSubtitle')}
-        />
-        <div className="mx-auto grid max-w-5xl grid-cols-1 gap-px overflow-hidden rounded-xl border border-line bg-line md:grid-cols-3">
-          {BENEFITS.map((b) => (
-            <div key={b.key} className="bg-surface p-6 text-center lg:p-7">
-              <span className="icon-tile mx-auto h-11 w-11">
-                <b.icon className="h-5 w-5" strokeWidth={2} />
-              </span>
-              <h3 className="mt-4 text-base font-bold text-fg">
-                {t(`distributors.benefits.${b.key}.title`)}
-              </h3>
-              <p className="mt-2 text-[13.5px] leading-relaxed text-fg-muted">
-                {t(`distributors.benefits.${b.key}.description`, prices)}
-              </p>
-            </div>
-          ))}
-        </div>
-
-        <h2 className="mt-16 text-center text-fluid-2xl font-bold tracking-tighter text-fg">
-          {t('distributors.stepsTitle')}
-        </h2>
-        <ol className="mx-auto mt-8 grid max-w-5xl gap-8 md:grid-cols-3">
-          {STEPS.map((step, i) => (
-            <li key={step} className="flex gap-4">
-              <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-brand-blue-600 text-[15px] font-bold text-white">
-                {i + 1}
-              </span>
-              <div>
-                <h3 className="text-base font-bold text-fg">{t(`distributors.steps.${step}.title`)}</h3>
-                <p className="mt-1 text-[14px] leading-relaxed text-fg-muted">
-                  {t(`distributors.steps.${step}.text`)}
-                </p>
-              </div>
-            </li>
-          ))}
-        </ol>
-      </Section>
+      <Missions ns="distributors" className="bg-canvas" />
 
       <Section id="candidature" className="scroll-mt-20 bg-surface-sunken">
         <SectionHeader title={t('distributors.formTitle')} subtitle={t('distributors.formSubtitle')} />
