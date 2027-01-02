@@ -52,6 +52,7 @@ const NAV: NavEntry[] = [
     ],
   },
   { kind: 'link', key: 'installers', path: '/installers' },
+  { kind: 'link', key: 'distributors', path: '/distributeurs' },
 ];
 
 /** Label lookup: grouped entries live under `menu.*`, pages under `nav.*`. */

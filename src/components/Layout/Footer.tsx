@@ -35,6 +35,7 @@ const Footer: React.FC = () => {
     { label: t('nav.app'), path: '/app' },
     { label: t('nav.video'), path: '/installation-video' },
     { label: t('nav.installers'), path: '/installers' },
+    { label: t('nav.distributors'), path: '/distributeurs' },
   ];
 
   const companyLinks = [

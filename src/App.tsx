@@ -16,6 +16,7 @@ const About = lazy(() => import('./pages/About'));
 const Awards = lazy(() => import('./pages/Awards'));
 const Partners = lazy(() => import('./pages/Partners'));
 const Installers = lazy(() => import('./pages/Installers'));
+const Distributors = lazy(() => import('./pages/Distributors'));
 const Contact = lazy(() => import('./pages/Contact'));
 const Enmkit = lazy(() => import('./pages/Enmkit'));
 const MobileApp = lazy(() => import('./pages/MobileApp'));
@@ -55,6 +56,8 @@ const AnimatedRoutes: React.FC = () => {
         <Route path="/gallery" element={<Home />} />
         <Route path="/partners" element={<Partners />} />
         <Route path="/installers" element={<Installers />} />
+        <Route path="/distributeurs" element={<Distributors />} />
+        <Route path="/distributors" element={<Distributors />} />
         <Route path="/contact" element={<Contact />} />
         <Route path="/installation-video" element={<InstallationVideoCard />} />
         <Route path="*" element={<Home />} />
