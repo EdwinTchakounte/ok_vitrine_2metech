@@ -182,9 +182,9 @@ const MiniCompare: React.FC<{ t: (k: string) => string }> = ({ t }) => (
       <p className="mt-1 text-base font-bold leading-tight tabular-nums text-fg-muted">
         {t('value.cards.savings.beforeValue')}
       </p>
-      <p className="text-[10px] text-fg-subtle">{t('value.cards.savings.currency')}</p>
+      <p className="text-[10px] text-fg-subtle">{t('value.cards.savings.beforeNote')}</p>
     </div>
-    <div className="relative bg-brand-green-50 px-3 py-3 dark:bg-brand-green-500/10">
+    <div className="bg-brand-green-50 px-3 py-3 dark:bg-brand-green-500/10">
       <p className="text-[10px] font-bold uppercase tracking-[0.12em] text-brand-green-700 dark:text-brand-green-300">
         {t('value.cards.savings.after')}
       </p>
@@ -192,12 +192,8 @@ const MiniCompare: React.FC<{ t: (k: string) => string }> = ({ t }) => (
         {t('value.cards.savings.afterValue')}
       </p>
       <p className="text-[10px] text-brand-green-700/70 dark:text-brand-green-300/70">
-        {t('value.cards.savings.currency')}
+        {t('value.cards.savings.afterNote')}
       </p>
-      <span className="absolute right-2 top-2 inline-flex items-center gap-0.5 rounded-sm bg-brand-green-600 px-1.5 py-0.5 text-[9px] font-bold text-white">
-        <TrendingDown className="h-2.5 w-2.5" />
-        14%
-      </span>
     </div>
   </div>
 );

@@ -47,7 +47,7 @@ const fr = {
       title: 'L’énergie intelligente,',
       titleAccent: 'pensée pour l’Afrique.',
       description:
-        'EnMKit combine IoT, capteurs intelligents et application mobile pour donner à chaque foyer le contrôle total de sa consommation. Installation en une heure. Économies dès le premier mois.',
+        'EnMKit combine IoT, capteurs intelligents et application mobile pour donner à chaque foyer le contrôle total de sa consommation. Installation en une heure. Moins de gaspillage au quotidien.',
       cta: 'Découvrir EnMKit',
       ctaSecondary: 'Voir nos récompenses',
       scroll: 'Faire défiler',
@@ -60,8 +60,8 @@ const fr = {
       stats: {
         homes: 'Foyers équipés',
         homesValue: '+20',
-        reduction: 'Consommation réduite',
-        reductionValue: '−14%',
+        reduction: 'de gaspillage',
+        reductionValue: 'Moins',
         install: 'Temps d’installation',
         installValue: '1h',
         warranty: 'Mois de garantie',
@@ -88,7 +88,7 @@ const fr = {
       title: 'Des résultats concrets,',
       titleAccent: 'pas des promesses.',
       subtitle:
-        'EnMKit transforme votre rapport à l’énergie dès le premier mois. Mesuré, vérifié, prouvé.',
+        'EnMKit vous aide à voir, comprendre et réduire votre consommation.',
       cards: {
         visibility: {
           tag: 'Visibilité',
@@ -101,19 +101,20 @@ const fr = {
           b3: 'Comparaison automatique',
         },
         savings: {
-          tag: 'Économies',
-          stat: '−14%',
+          tag: 'Gaspillage',
+          stat: 'Réduisez',
           title: 'Réduisez votre facture, vraiment.',
           text:
-            'Identifiez les gaspillages, ajustez vos usages, retour sur investissement en moins de 6 mois.',
-          b1: '−14% en moyenne mesurée',
-          b2: 'Jusqu’à −35% sur certains foyers',
+            'Repérez les gaspillages, éteignez à distance ce qui reste allumé et réduisez votre consommation.',
+          b1: 'Moins d’appareils oubliés allumés',
+          b2: 'Une consommation mieux maîtrisée',
           b3: 'Recommandations personnalisées',
           before: 'AVANT',
           after: 'APRÈS',
-          beforeValue: '45 000',
-          afterValue: '38 700',
-          currency: 'FCFA / mois',
+          beforeValue: 'Climatiseur oublié',
+          afterValue: 'Éteint à distance',
+          beforeNote: 'Il consomme pour rien',
+          afterNote: 'Consommation réduite',
         },
         security: {
           tag: 'Sérénité',
@@ -173,7 +174,7 @@ const fr = {
         label: 'taux de satisfaction',
       },
       quote: {
-        text: '“EnMKit a réduit mes factures de 35%. Je recommande vivement.”',
+        text: '“EnMKit a réduit mes factures. Je recommande vivement.”',
         author: 'Kuate Michelle',
         role: 'Salon de coiffure · Bafoussam',
       },
@@ -201,8 +202,8 @@ const fr = {
       },
       step4: {
         kicker: 'ÉTAPE 04',
-        title: 'Économies dès J+30',
-        text: 'Premiers résultats mesurables : −14% en moyenne dès le premier mois complet.',
+        title: 'Moins de gaspillage',
+        text: 'Vous voyez ce qui consomme, vous éteignez à distance et vous réduisez votre consommation.',
       },
     },
     bigNumbers: {
@@ -221,7 +222,7 @@ const fr = {
       title: 'Reprenez le contrôle',
       titleAccent: 'de votre énergie.',
       subtitle:
-        'Diagnostic gratuit en 15 minutes. Installation en 1 heure. Économies dès le premier mois.',
+        'Diagnostic gratuit en 15 minutes. Installation en 1 heure. Moins de gaspillage au quotidien.',
       primary: 'Demander un diagnostic',
       secondary: 'Voir EnMKit en détail',
       tag1: 'Sans engagement',
@@ -250,9 +251,9 @@ const fr = {
             'Plus de 20 foyers équipés et des communautés rurales transformées au quotidien.',
         },
         proven: {
-          title: 'Efficacité prouvée',
+          title: 'Consommation réduite',
           description:
-            '−14% de consommation moyenne, vérifiée sur le terrain par des données réelles.',
+            'Un suivi clair pour repérer les gaspillages et réduire votre consommation.',
         },
       },
       ctaTitle: 'L’innovation au service de l’Afrique',
@@ -270,7 +271,8 @@ const fr = {
       stats: {
         fraud: 'Fraude évitée',
         ai: 'Fiabilité capteur',
-        savings: 'Économies',
+        savings: 'de gaspillage',
+        savingsValue: 'Moins',
       },
       featuresTitle: 'Une technologie',
       featuresTitleAccent: 'qui change la donne',
@@ -338,7 +340,7 @@ const fr = {
       ctaSubtitle: 'Réduisez vos coûts. Reprenez le contrôle.',
       ctaButton: 'Commencer maintenant',
       benefits: {
-        savings: 'Réduction jusqu’à 40%',
+        savings: 'Consommation réduite',
         alerts: 'Alertes intelligentes',
         anomalies: 'Détection d’anomalies',
         support: 'Support 24/7',
@@ -505,7 +507,7 @@ const fr = {
           role: 'Propriétaire d’un salon de coiffure',
           location: 'Bafoussam, Cameroun',
           text:
-            'Depuis EnMKit, mes factures ont chuté de 35%. Je surveille ma consommation en temps réel et j’optimise tout. Une vraie révolution !',
+            'Depuis EnMKit, mes factures ont chuté. Je surveille ma consommation en temps réel et j’optimise tout. Une vraie révolution !',
         },
         douglas: {
           name: 'Wafo Douglas',
@@ -1412,7 +1414,7 @@ const en: typeof fr = {
       title: 'Smart energy,',
       titleAccent: 'designed for Africa.',
       description:
-        'EnMKit blends IoT, smart sensors and a mobile app to give every home full control over its consumption. Installed in one hour. Savings from day one.',
+        'EnMKit blends IoT, smart sensors and a mobile app to give every home full control over its consumption. Installed in one hour. Less waste every day.',
       cta: 'Discover EnMKit',
       ctaSecondary: 'See our awards',
       scroll: 'Scroll',
@@ -1425,8 +1427,8 @@ const en: typeof fr = {
       stats: {
         homes: 'Homes equipped',
         homesValue: '+20',
-        reduction: 'Consumption cut',
-        reductionValue: '−14%',
+        reduction: 'wasted energy',
+        reductionValue: 'Less',
         install: 'Install time',
         installValue: '1h',
         warranty: 'Months warranty',
@@ -1453,7 +1455,7 @@ const en: typeof fr = {
       title: 'Concrete results,',
       titleAccent: 'not promises.',
       subtitle:
-        'EnMKit transforms your relationship with energy from the first month. Measured, verified, proven.',
+        'EnMKit helps you see, understand and reduce your consumption.',
       cards: {
         visibility: {
           tag: 'Visibility',
@@ -1466,19 +1468,20 @@ const en: typeof fr = {
           b3: 'Automatic comparison',
         },
         savings: {
-          tag: 'Savings',
-          stat: '−14%',
+          tag: 'Waste',
+          stat: 'Reduce',
           title: 'Cut your bill. For real.',
           text:
-            'Spot waste, tune your habits, ROI in less than 6 months.',
-          b1: '−14% measured average',
-          b2: 'Up to −35% in some homes',
+            'Spot waste, switch off remotely what was left on and reduce your consumption.',
+          b1: 'Fewer appliances left on',
+          b2: 'Better control of your usage',
           b3: 'Personalized recommendations',
           before: 'BEFORE',
           after: 'AFTER',
-          beforeValue: '45,000',
-          afterValue: '38,700',
-          currency: 'FCFA / month',
+          beforeValue: 'AC left on',
+          afterValue: 'Off, remotely',
+          beforeNote: 'Running for nothing',
+          afterNote: 'Lower consumption',
         },
         security: {
           tag: 'Peace of mind',
@@ -1538,7 +1541,7 @@ const en: typeof fr = {
         label: 'satisfaction rate',
       },
       quote: {
-        text: '“EnMKit cut my bills by 35%. Highly recommended.”',
+        text: '“EnMKit cut my bills. Highly recommended.”',
         author: 'Kuate Michelle',
         role: 'Hair salon · Bafoussam',
       },
@@ -1566,8 +1569,8 @@ const en: typeof fr = {
       },
       step4: {
         kicker: 'STEP 04',
-        title: 'Savings by D+30',
-        text: 'Measurable results: −14% on average in the first full month.',
+        title: 'Less waste',
+        text: 'You see what uses power, switch it off remotely and reduce your consumption.',
       },
     },
     bigNumbers: {
@@ -1586,7 +1589,7 @@ const en: typeof fr = {
       title: 'Take back control',
       titleAccent: 'of your energy.',
       subtitle:
-        'Free 15-min diagnosis. 1-hour install. Savings from the first month.',
+        'Free 15-min diagnosis. 1-hour install. Less waste every day.',
       primary: 'Request a diagnosis',
       secondary: 'See EnMKit in detail',
       tag1: 'No commitment',
@@ -1615,8 +1618,8 @@ const en: typeof fr = {
             'Over 20 homes equipped and rural communities transformed every day.',
         },
         proven: {
-          title: 'Proven efficiency',
-          description: '−14% average consumption, verified on the ground with real data.',
+          title: 'Lower consumption',
+          description: 'Clear monitoring to spot waste and reduce your consumption.',
         },
       },
       ctaTitle: 'Innovation in service of Africa',
@@ -1634,7 +1637,8 @@ const en: typeof fr = {
       stats: {
         fraud: 'Fraud avoided',
         ai: 'Sensor reliability',
-        savings: 'Savings',
+        savings: 'waste',
+        savingsValue: 'Less',
       },
       featuresTitle: 'A technology',
       featuresTitleAccent: 'that changes the game',
@@ -1701,7 +1705,7 @@ const en: typeof fr = {
       ctaSubtitle: 'Cut your costs. Take back control.',
       ctaButton: 'Get started',
       benefits: {
-        savings: 'Up to 40% savings',
+        savings: 'Lower consumption',
         alerts: 'Smart alerts',
         anomalies: 'Anomaly detection',
         support: '24/7 support',
@@ -1866,7 +1870,7 @@ const en: typeof fr = {
           role: 'Hair salon owner',
           location: 'Bafoussam, Cameroon',
           text:
-            'Since EnMKit, my bills dropped by 35%. I monitor consumption in real time and optimize everything. A real revolution!',
+            'Since EnMKit, my bills dropped. I monitor consumption in real time and optimize everything. A real revolution!',
         },
         douglas: {
           name: 'Wafo Douglas',

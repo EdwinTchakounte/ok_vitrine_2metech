@@ -55,7 +55,7 @@ const DATA_CARDS = [
 const STATS = [
   { value: '25%', key: 'fraud' },
   { value: '95%', key: 'ai' },
-  { value: '40%', key: 'savings' },
+  { value: '', key: 'savings' },
 ];
 
 const Enmkit: React.FC = () => {
@@ -115,7 +115,7 @@ const Enmkit: React.FC = () => {
               className="bg-surface px-5 py-7 text-center"
             >
               <p className="text-fluid-3xl font-bold leading-none tabular-nums tracking-tighter text-brand-blue-600 dark:text-brand-blue-300">
-                {s.value}
+                {s.value || t(`enmkit.stats.${s.key}Value`)}
               </p>
               <p className="mt-2.5 text-[13px] font-semibold text-fg-muted">
                 {t(`enmkit.stats.${s.key}`)}

@@ -7,13 +7,6 @@ import { cn } from '../lib/cn';
 
 type Key = 'michelle' | 'douglas' | 'brigitte' | 'paul' | 'pelagie';
 const KEYS: Key[] = ['michelle', 'douglas', 'brigitte', 'paul', 'pelagie'];
-const SAVINGS: Record<Key, string> = {
-  michelle: '15%',
-  douglas: '15%',
-  brigitte: '12%',
-  paul: '18%',
-  pelagie: '11%',
-};
 
 const Testimonials: React.FC = () => {
   const { t } = useTranslation();
@@ -96,15 +89,6 @@ const Testimonials: React.FC = () => {
                       {t(`testimonials.list.${k}.location`)}
                     </p>
                   </div>
-                </div>
-
-                <div className="rounded-md border border-brand-green-200 bg-brand-green-50 px-4 py-3 dark:border-brand-green-500/25 dark:bg-brand-green-500/10">
-                  <p className="text-2xl font-bold leading-none tabular-nums tracking-tighter text-brand-green-700 dark:text-brand-green-300">
-                    −{SAVINGS[k]}
-                  </p>
-                  <p className="mt-1.5 text-[10px] uppercase tracking-[0.14em] text-brand-green-700/80 dark:text-brand-green-300/70">
-                    {t('testimonials.savings')}
-                  </p>
                 </div>
               </figcaption>
             </motion.figure>
